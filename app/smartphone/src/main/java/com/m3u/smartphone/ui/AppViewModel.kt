@@ -210,6 +210,7 @@ private companion object {
     const val SEARCH_RESULT_LIMIT = 50
     // ⚠️ QUITAR ESPACIOS EN ESTA URL EN GEANY
     const val URL_LISTA_CURADA_APP = "https://www.listasxuperlatino.store/curada_app.dat"
+    }
 }
 
 

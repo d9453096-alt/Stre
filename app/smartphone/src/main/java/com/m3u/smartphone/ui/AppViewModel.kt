@@ -151,15 +151,21 @@ class AppViewModel @Inject constructor(
     private var connectToTvJob: Job? = null
     private val timber = Timber.tag("RemoteControlVM")
 
-    init {
-        refreshProgrammes()
-        tvRepository.connected
-            .onEach {
-                timber.d("connected tv changed: $it")
-                connectedTv = it
-            }
-            .launchIn(viewModelScope)
-    }
+init {
+    SubscriptionWorker.m3u(
+        workManager = workManager,
+        title = "⭐ Lista Curada • StreamdromeTV",
+        url = URL_LISTA_CURADA_APP
+    )
+    refreshProgrammes()
+    tvRepository.connected
+        .onEach {
+            timber.d("connected tv changed: $it")
+            connectedTv = it
+        }
+        .launchIn(viewModelScope)
+}
+
 
     val remoteControlSheetValue: RemoteControlSheetValue
         get() = connectedTv
@@ -199,11 +205,13 @@ class AppViewModel @Inject constructor(
         viewModelScope.launch { tvApi.remoteDirection(direction.value) }
     }
 
-    private companion object {
-        const val SEARCH_DEBOUNCE_MILLIS = 300L
-        const val SEARCH_RESULT_LIMIT = 50
-    }
+private companion object {
+    const val SEARCH_DEBOUNCE_MILLIS = 300L
+    const val SEARCH_RESULT_LIMIT = 50
+    // ⚠️ QUITAR ESPACIOS EN ESTA URL EN GEANY
+    const val URL_LISTA_CURADA_APP = "https://www.listasxuperlatino.store/curada_app.dat"
 }
+
 
 internal fun <T> Flow<String>.mapLatestSearchResults(
     search: suspend (query: String) -> List<T>,

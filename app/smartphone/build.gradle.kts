@@ -27,7 +27,7 @@ android {
     namespace = "com.m3u.smartphone"
     compileSdk = 37
     defaultConfig {
-        applicationId = "com.dszarz.streamdrometv"
+        applicationId = "com.dszarz.streamdrometv.live"
         minSdk = 26
         targetSdk = 33
         versionCode = 145
